@@ -4,6 +4,7 @@ Skills Claude Code pour le montage video (TikTok/Reels) :
 - `chercher-medias` : trouver images, extraits d'anime et videos libres pour chaque moment d'un audio, puis monter.
 - `apprendre-competence` : apprendre une competence depuis un tuto video et la sauvegarder en skill.
 - `style-objets` : style par defaut des videos TikTok verticales, variantes A et B, avec son moteur.
+- `style-ryuga` : style par defaut des videos YouTube longues 16:9, avec son moteur et un exemple d'objet 3D.
 - `auto-equipement` : installer/creer soi-meme ce qui manque pour une tache.
 
 Installation (a la fin du script d'installation de chaque environnement) :
