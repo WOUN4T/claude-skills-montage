@@ -13,4 +13,9 @@ grep -q "## Auto-equipement" "$MD" 2>/dev/null || cat >> "$MD" <<'MD'
 - S'il manque une competence, un outil, un skill ou un connecteur pour la tache : le trouver/installer/creer soi-meme (skill auto-equipement), gratuit d'abord, puis faire la tache.
 - Visuels d'un montage : skill chercher-medias. Lien video a regarder : skill voir-video. Lien de tuto a reproduire : skill apprendre-competence.
 MD
+grep -q "## Style par format" "$MD" 2>/dev/null || cat >> "$MD" <<'MD'
+## Style par format (prioritaire sur les autres styles par defaut)
+- TikTok vertical (1080x1920) : skill style-objets uniquement, en cumulant ses variantes A et B. Pas de musique, pas de swoosh.
+- YouTube long (16:9) : style Ryuga uniquement, jamais le style objets.
+MD
 echo "skills installes: $(ls "$HERE"/skills | tr '\n' ' ')"
