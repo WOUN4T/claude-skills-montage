@@ -205,7 +205,7 @@ def scene(t):
             para(d, 320, y, 640, 44, (10, 16, 38, int(235 * a)))
             if val > .5: para(d, 320, y, 640 * val / 100, 44, c)
             put(d, txt(e[1], "bebas", 54, WH, 4, DK), 326, y - 62, 1, a, "tl"); n = txt(str(int(round(val))), "bebas", 60, c, 4, DK); put(d, n, 975 - n.width, y - 66, 1, a, "tl")
-    w_ = txt(h, "bebas", 34, CY); para(d, 40, 28, max(300, w_.width + 44), 44, (10, 18, 44, 235)); put(d, w_, 66, 30, anc="tl")
+    if h: w_ = txt(h, "bebas", 34, CY); para(d, 40, 28, max(300, w_.width + 44), 44, (10, 18, 44, 235)); put(d, w_, 66, 30, anc="tl")
     q = Image.new("RGBA", (W, H)); g = ImageDraw.Draw(q)
     for x, y, v_, r, ph in EMB: yy_ = (y - v_ * .3 * t) % (H + 20) - 10; xx_ = x + 20 * math.sin(t * .8 + ph); g.ellipse([xx_ - r, yy_ - r, xx_ + r, yy_ + r], fill=(255, 170, 60, 170))
     d.alpha_composite(q); 

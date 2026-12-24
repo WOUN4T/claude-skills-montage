@@ -1,6 +1,6 @@
 ---
 name: style-ryuga
-description: Style de montage par defaut des videos YouTube longues 16:9 (style "Ryuga") - une image ou un extrait par phrase, coupes nettes sans transition, plaques colorees, titres de feu, barres, cartes, fiches et animations 3D. Utiliser des que l'utilisateur envoie un audio pour une video YouTube longue ou horizontale, ou dit "style Ryuga". Pas pour le TikTok vertical (skill style-objets).
+description: Style "Ryuga" seul, pour video YouTube 16:9 - une image ou un extrait par phrase, coupes nettes sans transition, plaques colorees, titres de feu, barres, cartes, fiches et animations 3D. Utiliser seulement si l'utilisateur demande "style Ryuga" seul ; par defaut, YouTube = skill style-youtube, qui melange Vignettes et Ryuga. Pas pour le TikTok vertical (skill style-objets).
 ---
 # Style Ryuga (YouTube long 16:9 uniquement)
 

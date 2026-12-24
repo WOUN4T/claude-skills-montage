@@ -16,6 +16,6 @@ MD
 grep -q "## Style par format" "$MD" 2>/dev/null || cat >> "$MD" <<'MD'
 ## Style par format (prioritaire sur les autres styles par defaut)
 - TikTok vertical (1080x1920) : skill style-objets uniquement, en cumulant ses variantes A et B. Pas de musique, pas de swoosh.
-- YouTube long (16:9) : skill style-ryuga uniquement, jamais le style objets. Pas de swoosh, musique 0.10.
+- YouTube long (16:9) : skill style-youtube (melange Vignettes + Ryuga), jamais le style objets. Pas de musique, bruitages doux varies, quelques swoosh legers.
 MD
 echo "skills installes: $(ls "$HERE"/skills | tr '\n' ' ')"
