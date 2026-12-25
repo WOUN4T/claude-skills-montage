@@ -33,7 +33,8 @@ for s in S:
         if s["k"]=="bars":
             for v0,v1,a,b in s["v"]: E("jauge",monte(b-a,*((220,520) if v1>v0 else (480,170))),a,.05)
     elif s.get("big"): E("boum",boum(),s["tl"],.20)
-    elif s["label"]: E("pop",pop(420),s["tl"],.11)
+    elif s["label"]:   # on varie : 2 hauteurs de pop, papier, tic
+        nl=globals().get("nl",-1)+1;x=nl%4;E(*(("pop",pop(420),s["tl"],.11),("papier",papier(),s["tl"]-.03,.24),("pop",pop(610),s["tl"],.09),("tic",tic(),s["tl"],.2))[x])
 # scènes Ryuga : impact sur les titres de feu, pop sur les plaques et les barres
 for s in S:
     for e in s["ry"][2] if s.get("ry") else ():

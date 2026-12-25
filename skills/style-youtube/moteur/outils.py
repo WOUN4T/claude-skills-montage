@@ -23,3 +23,7 @@ OR,CY,RD,WH=(255,176,32,255),(70,215,255,255),(255,62,70,255),(240,246,255,255);
 def PL(s,t0,x=640,y=590,c=RD,z=64): return ("p",s,t0,x,y,c,z)          # plaque colorée
 def FEU(s,t0,z=130,x=640,y=520): return ("f",s,t0,z,x,y)                # titre de feu
 def EX(f,p,**o): return ("v",f,p,o)                                      # extrait clips/f.mp4
+
+def A(t,nom,**p):
+    "animation maison de anim.js ; bruits=[(nom, instant, volume)]"
+    S.append(dict(t=t,k="anim",nom=nom,p=p,label=None))

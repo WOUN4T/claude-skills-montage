@@ -27,6 +27,26 @@ description: Style de montage par defaut de toutes les videos YouTube longues 16
 | Mot choc, combat, revelation | `RY` avec `FEU` ou `PL` |
 | Objet introuvable en image | objet 3D (voir skill style-ryuga), puis extrait |
 
+## Animations maison (`moteur/anim.js`, scene `A(t, nom, ...)` dans plan.py)
+L'utilisateur les aime : en mettre 10 a 20 sur une video longue, une toutes les 20 a 40 s, sur les idees sans image possible.
+| Nom | Sert a | Parametres |
+|---|---|---|
+| `chaines` | prisonnier, esclave | `tt`, `txt` |
+| `laisse` | regles qui limitent un personnage | `L=[(texte, instant)]` |
+| `saisons` | cartes par saison, puis chaines | `t0, pas, I=[(image, cadrage 0-1)]` |
+| `roue` | cycle, liste de porteurs ; `brise=instant` le fait exploser | `N=[(image, nom, instant)], txt, fin` |
+| `frise` | temps qui passe | `titre, M=[(texte, instant, couleur)]` |
+| `nuee` | foule de papillons ou d'akumas | `txt, tt, rouge, poids, broche` |
+| `virus` | contamination, reseau, influence | `N=[(image, nom, x, y, instant)], de, tb, txt` |
+| `jauge` | urgence, danger | `txt, t0, t1, fin` |
+| `ancre` / `cosmos` | lien brise / liberation | `casse, txt, fin` / `txt, tt` |
+| `fissure`, `cata`, `contenir` | objet qui casse, frappe, explosion retenue | `c` ou `hit`, `txt, fin` |
+| `poussiere`, `envol` | objet ou personnage qui se dissout en poussiere ou papillons | `txt, tt` |
+- Personnages detoures attendus dans `cut/*.png` (noo, noo2, noo3, noo4, plagg4) : changer les noms dans anim.js pour un autre sujet ; detourage avec `moteur/exemple/detourer.py` (modele isnet general, pas la version anime).
+- Bruitages a poser soi-meme dans `BRUITS` sur chaque impact.
+- `CROP=dict(nom="iw*0.8:ih*0.8:iw*0.1:ih*0.08")` dans plan.py recadre un episode qui a des sous-titres incrustes.
+- `planche.sh NOM` : planche exacte d'un episode toutes les 3 s (lit `src/NOM.mp4`, ecrit `ex/`). `scenes_vues.sh` : une image par plan (serveur sur 8744 lance).
+
 ## Faire une video
 1. `bash moteur/nouveau.sh DOSSIER` copie les deux moteurs. Ajouter `voix.mp3`, `clips/nom.mp4`, `raw/0012.img`, `free/nom.jpg`.
 2. `python transcrire.py voix.mp3 words.json`, puis reperer les plans sur planches contact.

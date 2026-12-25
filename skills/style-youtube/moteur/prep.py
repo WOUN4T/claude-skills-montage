@@ -1,15 +1,16 @@
 # prep.py LARGEUR : extrait chaque plan en images, en évitant les coupes de l'épisode au début/à la fin
 import sys,json,os,re,subprocess,zlib
 from concurrent.futures import ThreadPoolExecutor as TP
-from plan import S,DUR
+import plan;from plan import S,DUR
 from PIL import Image
 WD=int(sys.argv[1]);OUT=f"v{WD}";os.makedirs(OUT,exist_ok=True)
 sys.path.insert(0,".")
+def crop(f): c=getattr(plan,"CROP",{}).get(os.path.basename(f)[:-4]);return f"crop={c}," if c else ""
 def coupes(f,a,b):
     "coupes de l'épisode entre a et b, gardées en mémoire dans cuts.json"
     a=max(0,a);k=f"{f}|{a:.2f}|{b:.2f}"
     if k not in CC:
-        r=subprocess.run(["ffmpeg","-hide_banner","-threads","2","-ss",f"{a:.3f}","-t",f"{b-a:.3f}","-i",f,"-an","-vf",r"scale=192:-2,select=gt(scene\,0.18),showinfo","-f","null","-"],capture_output=True,text=True).stderr
+        r=subprocess.run(["ffmpeg","-hide_banner","-threads","1","-skip_frame","noref","-ss",f"{a:.3f}","-t",f"{b-a:.3f}","-i",f,"-an","-vf",r"scale=192:-2,select=gt(scene\,0.18),showinfo","-f","null","-"],capture_output=True,text=True).stderr
         CC[k]=[a+float(x) for x in re.findall(r"pts_time:([0-9.]+)",r)]
     return CC[k]
 CC=json.load(open("cuts.json")) if os.path.exists("cuts.json") else {}
@@ -36,10 +37,24 @@ def media(src,t0,d,w):
     key=f"{e}_{s:.2f}_{d:.2f}_{w}".replace(".","-");p=f"{OUT}/{key}";n=int(d*30)+2
     J[key]=(p,f,s,d,sp,w,n);return dict(p=p,n=n,t0=t0)
 E=[];RYU=[]
+def essai():
+    "liste des (fichier, début, fin) à analyser, calculée à blanc pour tout lancer en parallèle"
+    L=set();q=lambda v:round(v*30)/30
+    for i,s in enumerate(S):
+        t=q(s["t"]);e=min(q(S[i+1]["t"]),DUR) if i+1<len(S) else DUR
+        R=[(s["src"],t,e)] if s["k"] in("full","title") and s["src"]!="ryuga" else []
+        if s["k"] in("board","bars"):
+            if s.get("bg"): R.append((s["bg"],t,e))
+            R+=[(c["src"],c["t"],min([x["t"] for x in s["cards"] if x["slot"]==c["slot"] and x["t"]>c["t"]]+[e])) for c in s["cards"]]
+        for src,a,b in R:
+            if ":" in src: n,x=src.split(":");x=float(x);L.add((f"clips/{n}.mp4",x-3,x+(b-a)+6))
+    return L
+with TP(4) as x: list(x.map(lambda a:coupes(*a),essai()));json.dump(CC,open("cuts.json","w"))
 for i,s in enumerate(S):
     s=dict(s);s["i"]=i;s["e"]=S[i+1]["t"] if i+1<len(S) else DUR;q=lambda v:round(v*30)/30;s["t"]=q(s["t"]);s["e"]=q(s["e"]) if i+1<len(S) else 9999
     e=min(s["e"],DUR)
-    if s["k"] in("board","bars"):
+    if s["k"]=="anim": s["e"]=e;s["m"]=dict(p="",n=1,t0=0)
+    elif s["k"] in("board","bars"):
         if s.get("bg"): s["bgm"]=media(s["bg"],s["t"],e-s["t"],WD)
         if s["k"]=="bars": s.update(tt=s["t"]+.05,links=[],tags=[],slots=None)
         cs=[]
@@ -54,7 +69,7 @@ for i,s in enumerate(S):
 def run(j):
     p,f,s,d,sp,w,n=j
     if os.path.isdir(p) and len(os.listdir(p))>=n-3: return
-    os.makedirs(p,exist_ok=True);subprocess.run(["ffmpeg","-v","error","-y","-threads","1","-ss",f"{s:.3f}","-i",f,"-frames:v",str(n),"-vf",f"setpts=(PTS-STARTPTS)/{sp:.4f},fps=30,scale={w}:-2","-q:v","3",p+"/%03d.jpg"],check=True,stdin=subprocess.DEVNULL)
+    os.makedirs(p,exist_ok=True);subprocess.run(["ffmpeg","-v","error","-y","-threads","1","-ss",f"{s:.3f}","-i",f,"-frames:v",str(n),"-vf",f"setpts=(PTS-STARTPTS)/{sp:.4f},fps=30,{crop(f)}scale={w}:-2","-q:v","3",p+"/%03d.jpg"],check=True,stdin=subprocess.DEVNULL)
 with TP(4) as x: list(x.map(run,J.values()))
 # scènes Ryuga : scenes.py est écrit ici, puis chaque scène est rendue seule par style_combat.py
 if RYU:
