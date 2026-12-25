@@ -52,6 +52,6 @@ SONS=dict(photo=photo,grave=grave,coeur=coeur,ding=ding,boum=boum,pop=pop,papier
 for n,t,g in BRUITS: E(n,SONS[n](),t,g)
 from collections import Counter;print(Counter(n for _,n in ev))
 print(len(ev),"bruitages")
-F=(X[:len(V)]);dB=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-9)
+F=X[:len(V)]*(0 if getattr(plan,"SANS_BRUITAGES",False) else 1);dB=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-9)
 act=np.abs(V)>.02;print("voix",round(dB(V[act]),1),"dB / bruitages pic",round(20*np.log10(np.abs(F).max()),1),"dB")
 wavfile.write("son.wav",SR,(np.clip((V+F)*.6,-1,1)*32767).astype("i2"))
