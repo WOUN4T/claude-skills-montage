@@ -8,6 +8,8 @@ Skills Claude Code pour le montage video (TikTok/Reels) :
 - `style-ryuga` : le style Ryuga seul, utilise par `style-youtube`, avec son moteur et un exemple d'objet 3D.
 - `auto-equipement` : installer/creer soi-meme ce qui manque pour une tache.
 
+Plus ~230 skills externes (marketing, hooks viraux, design, miniatures, images/videos IA, ElevenLabs, HeyGen, Remotion, pixel FX...), listes et versions verifiees dans `externes.txt`.
+
 Installation (a la fin du script d'installation de chaque environnement) :
 ```bash
 git clone --depth 1 https://github.com/WOUN4T/claude-skills-montage /tmp/csm && bash /tmp/csm/install.sh

@@ -18,4 +18,23 @@ grep -q "## Style par format" "$MD" 2>/dev/null || cat >> "$MD" <<'MD'
 - TikTok vertical (1080x1920) : skill style-objets uniquement, en cumulant ses variantes A et B. Pas de musique, pas de swoosh.
 - YouTube long (16:9) : skill style-youtube (melange Vignettes + Ryuga), jamais le style objets. Pas de musique, bruitages doux varies, quelques swoosh legers.
 MD
+
+# Skills externes (GitHub), figes sur la version verifiee dans externes.txt. Un skill deja present n'est pas remplace.
+SKIP=" claude-api skill-creator docx pdf pptx xlsx update-skills-from-changelog "
+X="${EXT_DIR:-/tmp/csm-ext}"; mkdir -p "$X"
+grep -v '^#' "$HERE/externes.txt" | while read -r repo sha; do
+  [ -n "$sha" ] || continue; dir="$X/${repo//\//__}"
+  if [ ! -d "$dir/.git" ]; then
+    mkdir -p "$dir" && git -C "$dir" init -q && git -C "$dir" remote add origin "https://github.com/$repo" \
+      && git -C "$dir" fetch -q --depth 1 origin "$sha" && git -C "$dir" checkout -q FETCH_HEAD || { echo "echec $repo"; continue; }
+  fi
+  find "$dir" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/.agents/*' -not -path '*/platforms/*' | while read -r f; do
+    n=$(sed -n 's/^name: *//p' "$f" | head -1 | tr -d "\"'" | tr -d '\r'); [ -n "$n" ] || n=$(basename "$(dirname "$f")"); [ "$(dirname "$f")" = "$dir" ] && [ -z "$(sed -n 's/^name: *//p' "$f")" ] && n="${repo##*/}"
+    case "$SKIP" in *" $n "*) continue;; esac
+    case "$n" in baoyu-danger-*) continue;; esac  # passent par des comptes web non officiels: exclus
+    [ -e "$DEST/$n" ] || ls -d "$DEST"/synced/*/"$n" >/dev/null 2>&1 && continue
+    cp -r "$(dirname "$f")" "$DEST/$n" && rm -rf "$DEST/$n/.git" "$DEST/$n/node_modules"
+  done
+done
+echo "skills externes: $(grep -vc '^#' "$HERE/externes.txt") depots"
 echo "skills installes: $(ls "$HERE"/skills | tr '\n' ' ')"
